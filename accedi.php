@@ -96,26 +96,9 @@ if (isset($_POST["login"])) {
 // ============ LOGIN ANONIMO ============
 if (isset($_POST["anonymous"])) {
 
-    $stmt = mysqli_prepare($link, "SELECT id, nome, ruolo FROM utenza WHERE nome = ?");
-    if (!$stmt) {
-        error_log("Errore SQL anonimo: " . mysqli_error($link));
-        vaiA("server");
-    }
-
-    $nomeAnonimo = "Anonimo";
-    mysqli_stmt_bind_param($stmt, "s", $nomeAnonimo);
-    mysqli_stmt_execute($stmt);
-    $risultato = mysqli_stmt_get_result($stmt);
-    $utente = mysqli_fetch_assoc($risultato);
-    mysqli_stmt_close($stmt);
-
-    if (!$utente) {
-        vaiA("anonimo");
-    }
-
-    $_SESSION["ID"]    = (int) $utente["id"];
-    $_SESSION["nome"]  = $utente["nome"];
-    $_SESSION["ruolo"] = $utente["ruolo"];
+    $_SESSION["ID"]    = 23;
+    $_SESSION["nome"]  = "Anonimo";
+    $_SESSION["ruolo"] = 1;
     $_SESSION["admin"] = false;
 
     header("Location: employees/index.php");
