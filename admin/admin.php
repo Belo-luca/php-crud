@@ -43,7 +43,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["id"], $_POST["azione"
     exit;
 }
 
-$stmt = mysqli_prepare($link, "SELECT id, nome, verifica FROM utenza WHERE nome NOT IN ('Luca', 'Admin') ORDER BY nome");
+$stmt = mysqli_prepare($link, "SELECT id, nome, verifica FROM utenza WHERE nome NOT IN ('Admin') ORDER BY nome");
 if (!$stmt) {
     error_log("Errore SQL admin list: " . mysqli_error($link));
     die("Errore del server.");
@@ -53,11 +53,13 @@ $risultato = mysqli_stmt_get_result($stmt);
 ?>
 <!DOCTYPE html>
 <html lang="it">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Dashboard amministratore</title>
 </head>
+
 <body>
     <h1>Dashboard amministratore</h1>
     <table border="1" cellpadding="10">
@@ -93,4 +95,5 @@ $risultato = mysqli_stmt_get_result($stmt);
     <br>
     <a href="../index.php">Torna alla pagina iniziale</a>
 </body>
+
 </html>
