@@ -13,8 +13,9 @@ if (!isset($_SESSION["ruolo"])) {
 $ruolo = (string) $_SESSION["ruolo"];
 
 // Recupera i dipendenti
-$sql = "SELECT * FROM employees ORDER BY id DESC";
+$sql = "SELECT * FROM employees";
 $result = mysqli_query($link, $sql);
+
 
 if (!$result) {
     die("Errore nel recupero dei dipendenti.");
