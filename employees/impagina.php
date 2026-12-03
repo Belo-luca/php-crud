@@ -19,9 +19,13 @@ if ($pagina < 1) {
 // Calcolo da quale record partire
 $inizio = ($pagina - 1) * $numeroEmployees;
 
+<<<<<<< HEAD
 
 // QUERY DIPENDENTI
 $sql = "SELECT * FROM employees LIMIT ? OFFSET ?";
+=======
+$sql = "SELECT * FROM employees LIMIT ?, ?";
+>>>>>>> 33ab9c2 (impagina, prima di rebase)
 $stmt = mysqli_prepare($link, $sql);
 mysqli_stmt_bind_param($stmt, "ii", $numeroEmployees, $inizio);
 mysqli_stmt_execute($stmt);
