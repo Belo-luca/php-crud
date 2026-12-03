@@ -122,7 +122,7 @@ INSERT INTO `employees` (`id`, `name`, `address`, `salary`) VALUES
 (59, 'Iago Boner', '48182 Mcguire Parkway', 5254),
 (60, 'Agneta Mayhew', '72546 Carpenter Place', 3585),
 (61, 'Sheppard Hazard', '27 Petterle Place', 5730),
-(62, 'Ferdinande O\'Clery', '66414 Hayes Trail', 8832),
+(62, 'Ferdinande Clery', '66414 Hayes Trail', 8832),
 (63, 'Ange Fidelli', '893 Loftsgordon Parkway', 7877),
 (64, 'Guthrie Godsafe', '9462 Morning Plaza', 9395),
 (65, 'Tandie Pressnell', '17 4th Center', 7491),
@@ -201,7 +201,7 @@ INSERT INTO `employees` (`id`, `name`, `address`, `salary`) VALUES
 (138, 'Annetta Eliez', '1959 Gulseth Avenue', 1266),
 (139, 'Dusty Pechold', '69 Mcbride Avenue', 6764),
 (140, 'Web Grinnell', '18868 La Follette Avenue', 6679),
-(141, 'Celka Frenzel;', '17844 Granby Circle', 3318),
+(141, 'Celka Frenzel', '17844 Granby Circle', 3318),
 (142, 'Allistir Carneck', '8 Sheridan Parkway', 4602),
 (143, 'Gwenny Braunes', '57389 Express Terrace', 6707),
 (144, 'Gianna O\'Brollachain', '56 Sachtjen Hill', 8945),
@@ -1051,8 +1051,7 @@ INSERT INTO `employees` (`id`, `name`, `address`, `salary`) VALUES
 (988, 'Shandie Gookey', '9 Clarendon Drive', 2311),
 (989, 'Davina Aston', '712 Mallory Plaza', 5019),
 (990, 'Karyn Yu', '7 Jenna Circle', 3815),
-(991, 'Trip Pymm', '455 Grayhawk Place', 1950);
-INSERT INTO `employees` (`id`, `name`, `address`, `salary`) VALUES
+(991, 'Trip Pymm', '455 Grayhawk Place', 1950),
 (992, 'Bax Barnhart', '03985 Petterle Point', 6061),
 (993, 'Kirsten Nolder', '263 Colorado Park', 5880),
 (994, 'Chevalier Loughlin', '281 Merrick Avenue', 9196),

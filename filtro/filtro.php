@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . "/../app/config.php";
 
-$sql = "SELECT id, name, address, salary FROM utenti WHERE 1=1";
+$sql = "SELECT id, name, address, salary FROM employees WHERE 1=1";
 $types = "";
 $params = [];
 

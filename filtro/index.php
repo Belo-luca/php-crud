@@ -10,7 +10,7 @@
 <body>
     <form method="GET" action="filtro.php">
         <input type="number" name="id" placeholder="ID esatto">
-        <input type="text" name="nome" placeholder="Titolo o autore">
+        <input type="text" name="name" placeholder="Titolo o autore">
         <input type="text" name="address" placeholder="Indirizzo">
         <input type="number" step="1" name="salary" placeholder="Salario">
         <button type="submit">Cerca</button>
