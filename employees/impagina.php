@@ -10,8 +10,6 @@ if (isset($_GET["pagina"])) {
 
 $inizio = ($pagina - 1) * $numeroEmployees;
 
-
-// 5. Query per prendere i piloti
 $sql = "SELECT * FROM employees LIMIT ?, ?";
 $stmt = mysqli_prepare($link, $sql);
 mysqli_stmt_bind_param($stmt, "ii", $inizio, $numeroEmployees);
