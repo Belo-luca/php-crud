@@ -13,7 +13,7 @@ $ruolo = (string) $_SESSION["ruolo"];
 // Recupera i dipendenti
 $sql = "SELECT * FROM employees ORDER BY id";
 $result = mysqli_query($link, $sql);
-if ($_SESSION["filtro"] == false) {
+if (!isset($_SESSION["filtro"]) || $_SESSION["filtro"] == false ) {
     $righe = [];
     while ($row = mysqli_fetch_assoc($result)) {
         $righe[] = $row;
@@ -76,6 +76,12 @@ if (!$result) {
                         <i class="fa fa-filter" aria-hidden="true"></i>
                         Filter
                     </button>
+                    <?php
+                    if (isset($_SESSION["filtro"]) && $_SESSION["filtro"] == true) {
+                        $_SESSION["filtro"] = false;
+                        echo '<a href="index.php" class="btn btn-primary mr-2"><i class="fa-solid fa-arrow-rotate-left"></i> Reset Filtro</a>';
+                    }
+                    ?>
                 </div>
             </div>
 
