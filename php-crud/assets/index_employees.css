@@ -1,0 +1,111 @@
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .wrapper {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .dashboard-header {
+            margin-top: 30px;
+            margin-bottom: 25px;
+        }
+
+        .dashboard-header h2 {
+            font-weight: 600;
+            color: #343a40;
+        }
+
+        .table-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        table tr td:last-child {
+            width: 120px;
+            text-align: center;
+        }
+        
+        .action-icon {
+            font-size: 17px;
+            text-decoration: none !important;
+        }
+
+        /* MODAL REGISTRAZIONE */
+
+        #filterModal .modal-content {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        #filterModal .modal-header {
+            background-color: rgb(0, 123, 255);
+            color: white;
+            padding: 20px 25px;
+        }
+
+        #filterModal .modal-title {
+            font-weight: 600;
+        }
+
+        #filterModal .close {
+            color: white;
+            opacity: 0.9;
+            text-shadow: none;
+        }
+
+        #filterModal .modal-body {
+            padding: 25px;
+        }
+
+        #filterModal .form-group {
+            margin-bottom: 20px;
+        }
+
+        #filterModal label {
+            font-weight: 600;
+            color: #444;
+        }
+
+        #filterModal .form-control {
+            border-radius: 6px;
+            height: auto;
+            padding: 10px 12px;
+        }
+
+        #filterModal .form-control:focus {
+            border-color: #198754;
+            box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.15);
+        }
+
+        #filterModal .modal-footer {
+            padding: 15px 25px;
+            background-color: #f8f9fa;
+        }
+
+        #filterModal .btn {
+            border-radius: 6px;
+            padding: 9px 18px;
+        }
+
+        @media (max-width: 600px) {
+            .dashboard-header {
+                align-items: flex-start !important;
+                flex-direction: column;
+            }
+
+            .dashboard-buttons {
+                margin-top: 15px;
+                flex-wrap: wrap;
+            }
+
+            .wrapper {
+                padding: 10px;
+            }
+        }
