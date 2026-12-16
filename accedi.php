@@ -9,18 +9,15 @@ function vaiA(string $errore = ""): void
     exit;
 }
 
-// Accetta solo POST
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     vaiA();
 }
 
-// Ogni login parte da una sessione pulita
 session_regenerate_id(true);
 unset($_SESSION["ID"], $_SESSION["nome"], $_SESSION["ruolo"], $_SESSION["admin"]);
 
 // ============ LOGIN ADMIN ============
 if (isset($_POST["admin"])) {
-
     $nome = "Admin";
     $password = (string) ($_POST["password"] ?? "");
 
@@ -46,7 +43,7 @@ if (isset($_POST["admin"])) {
 
     $_SESSION["ID"]    = (int) $utente["id"];
     $_SESSION["nome"]  = $utente["nome"];
-    $_SESSION["ruolo"] = "Admin";
+    $_SESSION["ruolo"] = (string) $utente["ruolo"];
     $_SESSION["admin"] = true;
 
     header("Location: admin/admin.php");
@@ -55,7 +52,6 @@ if (isset($_POST["admin"])) {
 
 // ============ LOGIN UTENTE ============
 if (isset($_POST["login"])) {
-
     $nome = trim((string) ($_POST["name"] ?? ""));
     $password = (string) ($_POST["password"] ?? "");
 
@@ -75,7 +71,6 @@ if (isset($_POST["login"])) {
     $utente = mysqli_fetch_assoc($risultato);
     mysqli_stmt_close($stmt);
 
-    // Stesso messaggio se l'utente non esiste o la password è errata
     if (!$utente || !password_verify($password, $utente["password"])) {
         vaiA("credenziali");
     }
@@ -86,7 +81,7 @@ if (isset($_POST["login"])) {
 
     $_SESSION["ID"]    = (int) $utente["id"];
     $_SESSION["nome"]  = $utente["nome"];
-    $_SESSION["ruolo"] = $utente["ruolo"];
+    $_SESSION["ruolo"] = (string) $utente["ruolo"];
     $_SESSION["admin"] = false;
 
     header("Location: employees/index.php");
@@ -95,10 +90,9 @@ if (isset($_POST["login"])) {
 
 // ============ LOGIN ANONIMO ============
 if (isset($_POST["anonymous"])) {
-
     $_SESSION["ID"]    = 23;
     $_SESSION["nome"]  = "Anonimo";
-    $_SESSION["ruolo"] = 1;
+    $_SESSION["ruolo"] = "1";
     $_SESSION["admin"] = false;
 
     header("Location: employees/index.php");

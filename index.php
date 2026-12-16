@@ -2,7 +2,7 @@
 session_start();
 
 $messaggi = [
-    "password"       => "Password non valida.",
+    "password"       => "Le password non coincidono o non sono valide.",
     "credenziali"    => "Credenziali non valide.",
     "verifica"       => "Account non ancora approvato. Contatta l'amministratore.",
     "anonimo"        => "Accesso anonimo non disponibile.",
@@ -14,16 +14,24 @@ $messaggi = [
 ];
 
 $errore = $_GET["errore"] ?? null;
-$testoErrore = ($errore !== null && isset($messaggi[$errore])) ? $messaggi[$errore] : null;
+$testoAvviso = null;
+
+if ($errore !== null && isset($messaggi[$errore])) {
+    $testoAvviso = $messaggi[$errore];
+} elseif (isset($_GET["ok"]) && $_GET["ok"] === "registrato") {
+    $testoAvviso = "Registrazione completata! Attendi l'approvazione dell'amministratore.";
+}
 ?>
 <!DOCTYPE html>
 <html lang="it">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="assets/index.css">
     <title>Login</title>
 </head>
+
 <body>
 
     <div class="login-box">
@@ -75,15 +83,15 @@ $testoErrore = ($errore !== null && isset($messaggi[$errore])) ? $messaggi[$erro
                 <input type="text" id="signup-name" name="nome" placeholder="Inserisci nome utente" required autocomplete="off">
 
                 <label for="signup-password">Password</label>
-                <input type="password" id="signup-password" name="password" placeholder="Inserisci password" autocomplete="new-password">
+                <input type="password" id="signup-password" name="password" placeholder="Inserisci password" required autocomplete="new-password">
 
                 <label for="signup-password-repeat">Ripeti la password</label>
-                <input type="password" id="signup-password-repeat" name="password_ripeti" placeholder="Ripeti la password" autocomplete="new-password">
+                <input type="password" id="signup-password-repeat" name="password_ripeti" placeholder="Ripeti la password" required autocomplete="new-password">
 
                 <label for="ruolo">Ruolo</label>
                 <select id="ruolo" name="ruolo" required>
                     <option value="1">Utente (vedi i dati)</option>
-                    <option value="2">Dipedente (vedi e aggiungi dati)</option>
+                    <option value="2">Dipendente (vedi e aggiungi dati)</option>
                     <option value="3">Admin (vedi, aggiungi e modifica dati)</option>
                     <option value="4">Re del mondo (vedi, aggiungi, modifica e elimina dati)</option>
                 </select>
@@ -115,11 +123,14 @@ $testoErrore = ($errore !== null && isset($messaggi[$errore])) ? $messaggi[$erro
         </form>
     </div>
 
-    <?php if ($testoErrore !== null): ?>
+    <script src="assets/index.js"></script>
+
+    <?php if ($testoAvviso !== null): ?>
         <script>
-            alert(<?= json_encode($testoErrore, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>);
+            alert(<?= json_encode($testoAvviso, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>);
             window.history.replaceState(null, "", window.location.pathname);
         </script>
     <?php endif; ?>
 </body>
+
 </html>
